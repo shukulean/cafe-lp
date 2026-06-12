@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Shizuku | 静かな時間と、こだわりの一杯を。</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brown:   #4a3728;
+      --light-brown: #7a5c48;
+      --cream:   #f5f0e8;
+      --beige:   #e8ddd0;
+      --gold:    #c8a96e;
+      --white:   #ffffff;
+      --text:    #2d2018;
+      --text-sub: #6b5444;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif;
+      background: var(--white);
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 48px;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--beige);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--brown);
+      letter-spacing: 0.08em;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-sub);
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      margin-left: 32px;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--brown); }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #2d1e10 0%, #5a3a22 50%, #7a5c48 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c8a96e' fill-opacity='0.06'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; }
+
+    .hero-sub {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      color: var(--white);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      line-height: 1.3;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 span { color: var(--gold); }
+
+    .hero p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.75);
+      max-width: 480px;
+      margin: 0 auto 48px;
+      letter-spacing: 0.05em;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 16px 48px;
+      background: var(--gold);
+      color: var(--brown);
+      text-decoration: none;
+      font-size: 0.9rem;
+      letter-spacing: 0.15em;
+      font-weight: 700;
+      border-radius: 2px;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .btn:hover { background: #d4b87a; transform: translateY(-2px); }
+
+    /* ===== SECTION BASE ===== */
+    section { padding: 100px 24px; }
+
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      color: var(--brown);
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: 0.05em;
+    }
+
+    .section-desc {
+      color: var(--text-sub);
+      font-size: 0.95rem;
+      max-width: 500px;
+      margin-bottom: 60px;
+    }
+
+    .container { max-width: 1080px; margin: 0 auto; }
+
+    /* ===== CONCEPT ===== */
+    .concept { background: var(--cream); }
+
+    .concept-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .concept-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, #7a5c48, #4a3728);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 4rem;
+    }
+
+    /* ===== MENU ===== */
+    .menu { background: var(--white); }
+    .menu-header { text-align: center; }
+    .menu-header .section-desc { margin-left: auto; margin-right: auto; }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .menu-card {
+      background: var(--cream);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(74,55,40,0.12);
+    }
+
+    .menu-card-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+    }
+
+    .menu-card:nth-child(1) .menu-card-img { background: linear-gradient(135deg, #3d2314, #6b3a20); }
+    .menu-card:nth-child(2) .menu-card-img { background: linear-gradient(135deg, #1a2e1a, #2d5a2d); }
+    .menu-card:nth-child(3) .menu-card-img { background: linear-gradient(135deg, #2a1e3a, #5a3a7a); }
+
+    .menu-card-body { padding: 24px; }
+
+    .menu-card-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--brown);
+      margin-bottom: 8px;
+    }
+
+    .menu-card-desc {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .menu-card-price {
+      font-size: 1.1rem;
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== FEATURES ===== */
+    .features { background: var(--beige); }
+    .features-header { text-align: center; }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      text-align: center;
+    }
+
+    .feature-item { padding: 16px; }
+
+    .feature-icon {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .feature-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--brown);
+      margin-bottom: 12px;
+    }
+
+    .feature-text {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      line-height: 1.8;
+    }
+
+    /* ===== ACCESS ===== */
+    .access { background: var(--white); }
+
+    .access-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .access-map {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, var(--beige), var(--cream));
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--light-brown);
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      border: 2px dashed var(--beige);
+    }
+
+    .access-info { padding-top: 8px; }
+
+    .access-table { width: 100%; border-collapse: collapse; }
+
+    .access-table tr { border-bottom: 1px solid var(--beige); }
+
+    .access-table th {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      padding: 16px 0;
+      text-align: left;
+      width: 100px;
+      font-weight: 600;
+    }
+
+    .access-table td {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      padding: 16px 0;
+    }
+
+    /* ===== CTA ===== */
+    .cta {
+      background: linear-gradient(135deg, #2d1e10 0%, #5a3a22 100%);
+      text-align: center;
+      padding: 100px 24px;
+    }
+
+    .cta .section-title { color: var(--white); }
+    .cta p { color: rgba(255,255,255,0.7); margin: 0 auto 40px; max-width: 440px; font-size: 0.95rem; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--brown);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+    }
+
+    footer .footer-logo {
+      font-size: 1.2rem;
+      color: var(--gold);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 12px;
+      letter-spacing: 0.12em;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      header { padding: 16px 20px; }
+      nav { display: none; }
+
+      .concept-inner,
+      .access-inner { grid-template-columns: 1fr; gap: 40px; }
+
+      .menu-grid { grid-template-columns: 1fr; }
+
+      .features-grid { grid-template-columns: 1fr; gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">Café Shizuku</div>
+  <nav>
+    <a href="#concept">コンセプト</a>
+    <a href="#menu">メニュー</a>
+    <a href="#features">こだわり</a>
+    <a href="#access">アクセス</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-sub">since 2020 · Yamanashi</span>
+    <h1>静かな時間と、<br><span>こだわりの一杯</span>を。</h1>
+    <p>山梨の自然に抱かれた小さなカフェ。<br>豆の産地から丁寧に選び抜いた、<br>スペシャルティコーヒーをご提供します。</p>
+    <a href="#menu" class="btn">メニューを見る</a>
+  </div>
+</section>
+
+<!-- CONCEPT -->
+<section class="concept" id="concept">
+  <div class="container">
+    <div class="concept-inner">
+      <div class="concept-img">☕</div>
+      <div>
+        <span class="section-label">Concept</span>
+        <h2 class="section-title">一杯に、<br>丁寧さを込めて。</h2>
+        <p class="section-desc">
+          Café Shizukuは、「日常の中に、ほっとできる場所を」というコンセプトのもと生まれました。
+          忙しい毎日の中でも、ゆっくりと流れる時間を感じてほしい。
+          そんな思いで、一杯一杯を丁寧に淹れています。
+        </p>
+        <p style="color: var(--text-sub); font-size: 0.9rem; line-height: 2;">
+          産地にこだわったスペシャルティコーヒー豆を使用し、<br>
+          バリスタが最適な抽出方法で提供。<br>
+          季節ごとに変わるシーズナルメニューもお楽しみください。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="container">
+    <div class="menu-header">
+      <span class="section-label">Menu</span>
+      <h2 class="section-title">おすすめメニュー</h2>
+      <p class="section-desc">厳選した豆と、季節の素材を使ったメニューをご用意しています。</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-card-img">☕</div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">シングルオリジン エスプレッソ</div>
+          <div class="menu-card-desc">エチオピア産の豆を使用。フルーティな香りと、すっきりとした後味が特徴です。</div>
+          <div class="menu-card-price">¥ 580</div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img">🍃</div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">抹茶ラテ</div>
+          <div class="menu-card-desc">京都産の抹茶を使った、まろやかでコクのあるラテ。ホット・アイスお選びいただけます。</div>
+          <div class="menu-card-price">¥ 650</div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img">🫐</div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">シーズナル ドリンク</div>
+          <div class="menu-card-desc">季節の果物を使ったオリジナルドリンク。今月はブルーベリーラッシーをご提供中。</div>
+          <div class="menu-card-price">¥ 720</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="features-header">
+      <span class="section-label">Our Promise</span>
+      <h2 class="section-title">Café Shizukuの<br>3つのこだわり</h2>
+      <p class="section-desc" style="margin: 0 auto 60px;">お客様に最高の体験をご提供するために、私たちが大切にしていることです。</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-item">
+        <span class="feature-icon">🌱</span>
+        <div class="feature-title">産地直送のスペシャルティ豆</div>
+        <p class="feature-text">生産者と直接取引した高品質な豆のみを使用。鮮度を保つため、少量ずつ仕入れています。</p>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🎯</span>
+        <div class="feature-title">バリスタによる丁寧な抽出</div>
+        <p class="feature-text">豆の特性に合わせた最適な抽出方法を選択。一杯一杯、丁寧にお客様の前でお作りします。</p>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🏡</span>
+        <div class="feature-title">落ち着ける空間づくり</div>
+        <p class="feature-text">木のぬくもりを大切にした内装で、ゆっくりとお過ごしいただける空間をご用意しています。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCESS -->
+<section class="access" id="access">
+  <div class="container">
+    <div class="access-inner">
+      <div class="access-map">📍 MAP</div>
+      <div class="access-info">
+        <span class="section-label">Access</span>
+        <h2 class="section-title">アクセス</h2>
+        <table class="access-table">
+          <tr>
+            <th>住所</th>
+            <td>山梨県甲府市丸の内1-1-1<br>シズクビル 1F</td>
+          </tr>
+          <tr>
+            <th>営業時間</th>
+            <td>10:00 〜 19:00（L.O. 18:30）</td>
+          </tr>
+          <tr>
+            <th>定休日</th>
+            <td>火曜日・水曜日</td>
+          </tr>
+          <tr>
+            <th>TEL</th>
+            <td>055-000-0000</td>
+          </tr>
+          <tr>
+            <th>アクセス</th>
+            <td>JR甲府駅より徒歩5分</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="container">
+    <span class="section-label" style="color: var(--gold);">Reservation</span>
+    <h2 class="section-title">ご予約・お問い合わせ</h2>
+    <p>お席のご予約はお電話またはメールにて承っております。<br>お気軽にお問い合わせください。</p>
+    <a href="tel:055-000-0000" class="btn">📞 055-000-0000</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Café Shizuku</span>
+  © 2024 Café Shizuku. All rights reserved.
+</footer>
+
+</body>
+</html>
