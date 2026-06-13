@@ -9,564 +9,341 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
-      --brown:       #3d2e1e;
-      --light-brown: #7a5c48;
-      --cream:       #f7f3ec;
-      --beige:       #ebe3d8;
-      --gold:        #c8a96e;
-      --gold-light:  #dfc08a;
-      --white:       #ffffff;
-      --text:        #2d2018;
-      --text-sub:    #6b5444;
+      --brown:#3d2e1e;--light-brown:#7a5c48;--cream:#f7f3ec;--beige:#ebe3d8;
+      --gold:#c8a96e;--gold-light:#dfc08a;--white:#ffffff;--text:#2d2018;--text-sub:#6b5444;
     }
+    html{scroll-behavior:smooth;}
+    body{font-family:'Noto Serif JP','Hiragino Mincho ProN',Georgia,serif;background:var(--white);color:var(--text);line-height:1.8;overflow-x:hidden;}
+    .fade-up{opacity:0;transform:translateY(40px);transition:opacity 0.8s ease,transform 0.8s ease;}
+    .fade-up.visible{opacity:1;transform:translateY(0);}
+    .fade-up:nth-child(2){transition-delay:0.15s;}.fade-up:nth-child(3){transition-delay:0.30s;}
+    header{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:24px 56px;transition:padding 0.4s,background 0.4s,box-shadow 0.4s;}
+    header.scrolled{padding:14px 56px;background:rgba(255,255,255,0.96);backdrop-filter:blur(12px);box-shadow:0 2px 24px rgba(61,46,30,0.08);}
+    .logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;color:var(--white);letter-spacing:0.1em;transition:color 0.4s;}
+    header.scrolled .logo{color:var(--brown);}
+    nav{display:flex;align-items:center;gap:36px;}
+    nav a{text-decoration:none;color:rgba(255,255,255,0.85);font-size:0.8rem;letter-spacing:0.18em;transition:color 0.25s;font-family:'Cormorant Garamond',serif;font-weight:400;}
+    nav a:hover{color:var(--gold);}
+    header.scrolled nav a{color:var(--text-sub);}
+    header.scrolled nav a:hover{color:var(--brown);}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+    .hamburger span{display:block;width:24px;height:2px;background:var(--white);transition:background 0.4s,transform 0.3s,opacity 0.3s;transform-origin:center;}
+    header.scrolled .hamburger span{background:var(--brown);}
+    .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+    .hamburger.open span:nth-child(2){opacity:0;}
+    .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+    .mobile-nav{display:none;position:fixed;inset:0;background:rgba(61,46,30,0.97);z-index:150;flex-direction:column;align-items:center;justify-content:center;gap:48px;}
+    .mobile-nav.open{display:flex;}
+    .mobile-nav a{text-decoration:none;color:var(--gold);font-size:1.6rem;letter-spacing:0.2em;font-family:'Cormorant Garamond',serif;}
+    .hero{min-height:100vh;background:linear-gradient(160deg,#1e1208 0%,#3d2212 40%,#5a3828 70%,#7a5440 100%);display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 24px 80px;position:relative;overflow:hidden;}
+    .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 320px 200px at 15% 70%,rgba(200,169,110,0.10) 0%,transparent 70%),radial-gradient(ellipse 400px 300px at 85% 20%,rgba(200,169,110,0.07) 0%,transparent 70%),radial-gradient(ellipse 200px 200px at 50% 90%,rgba(200,169,110,0.08) 0%,transparent 70%);animation:bokeh 8s ease-in-out infinite alternate;pointer-events:none;}
+    @keyframes bokeh{0%{opacity:0.6;}100%{opacity:1;}}
+    .hero::after{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;}
+    .hero-content{position:relative;z-index:1;animation:heroFadeIn 1.4s ease both;}
+    @keyframes heroFadeIn{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+    .hero-eyebrow{display:inline-flex;align-items:center;gap:16px;font-size:0.7rem;letter-spacing:0.35em;color:var(--gold);text-transform:uppercase;margin-bottom:32px;font-family:'Cormorant Garamond',serif;font-weight:400;}
+    .hero-eyebrow::before,.hero-eyebrow::after{content:'';display:block;width:40px;height:1px;background:var(--gold);opacity:0.6;}
+    .hero h1{font-size:clamp(2.4rem,5.5vw,4.4rem);color:var(--white);font-weight:300;letter-spacing:0.06em;line-height:1.4;margin-bottom:28px;}
+    .hero h1 em{font-style:normal;color:var(--gold);font-weight:600;}
+    .hero-desc{font-size:0.92rem;color:rgba(255,255,255,0.65);max-width:400px;margin:0 auto 52px;letter-spacing:0.06em;line-height:2;font-weight:300;}
+    .btn{display:inline-block;padding:16px 52px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font-size:0.8rem;letter-spacing:0.22em;font-family:'Cormorant Garamond',serif;font-weight:600;transition:background 0.3s,color 0.3s,transform 0.2s;}
+    .btn:hover{background:var(--gold);color:var(--brown);transform:translateY(-2px);}
+    .btn-fill{background:var(--gold);color:var(--brown);}
+    .btn-fill:hover{background:var(--gold-light);color:var(--brown);}
+    .scroll-indicator{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,0.4);font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;animation:scrollBounce 2s ease-in-out infinite;}
+    .scroll-indicator::after{content:'';display:block;width:1px;height:48px;background:linear-gradient(to bottom,rgba(200,169,110,0.6),transparent);}
+    @keyframes scrollBounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(6px);}}
+    section{padding:110px 24px;}
+    .section-label{font-size:0.68rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px;margin-bottom:16px;font-family:'Cormorant Garamond',serif;}
+    .section-label::after{content:'';display:block;height:1px;width:40px;background:var(--gold);opacity:0.5;}
+    .section-title{font-size:clamp(1.7rem,3vw,2.6rem);color:var(--brown);font-weight:700;margin-bottom:20px;letter-spacing:0.04em;line-height:1.4;}
+    .section-desc{color:var(--text-sub);font-size:0.92rem;max-width:480px;margin-bottom:64px;line-height:2;font-weight:300;}
+    .container{max-width:1100px;margin:0 auto;}
+    .concept{background:var(--cream);}
+    .concept-inner{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;}
+    .concept-visual{position:relative;}
+    .concept-img{width:100%;aspect-ratio:3/4;background:linear-gradient(145deg,#5a3828,#2d1a0e);border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:6rem;overflow:hidden;}
+    .concept-badge{position:absolute;bottom:-20px;right:-20px;width:100px;height:100px;background:var(--gold);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--brown);font-family:'Cormorant Garamond',serif;line-height:1.2;}
+    .concept-badge strong{font-size:1.4rem;font-weight:700;}.concept-badge span{font-size:0.58rem;letter-spacing:0.1em;}
+    .concept-text .section-desc{margin-bottom:32px;}
+    .concept-stats{display:flex;gap:40px;margin-top:40px;padding-top:32px;border-top:1px solid var(--beige);}
+    .stat-item{text-align:left;}
+    .stat-num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:600;color:var(--brown);line-height:1;}
+    .stat-unit{font-size:0.85rem;color:var(--gold);}
+    .stat-label{font-size:0.72rem;color:var(--text-sub);letter-spacing:0.08em;margin-top:4px;}
+    .menu{background:var(--white);}
+    .menu-header{text-align:center;}
+    .menu-header .section-label{justify-content:center;}
+    .menu-header .section-label::after{display:none;}
+    .menu-header .section-label::before{content:'';display:block;height:1px;width:40px;background:var(--gold);opacity:0.5;}
+    .menu-header .section-desc{margin:0 auto 64px;}
+    .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+    .menu-card{background:var(--cream);border-radius:2px;overflow:hidden;transition:transform 0.35s ease,box-shadow 0.35s ease;position:relative;}
+    .menu-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--gold);transform:scaleX(0);transition:transform 0.35s ease;transform-origin:left;}
+    .menu-card:hover{transform:translateY(-8px);box-shadow:0 20px 48px rgba(61,46,30,0.12);}
+    .menu-card:hover::after{transform:scaleX(1);}
+    .menu-card-img{width:100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:3.8rem;position:relative;overflow:hidden;}
+    .menu-card:nth-child(1) .menu-card-img{background:linear-gradient(145deg,#2a1508,#5a3220);}
+    .menu-card:nth-child(2) .menu-card-img{background:linear-gradient(145deg,#0e1e0e,#1e4020);}
+    .menu-card:nth-child(3) .menu-card-img{background:linear-gradient(145deg,#1a1428,#3a2858);}
+    .menu-tag{position:absolute;top:12px;left:12px;background:var(--gold);color:var(--brown);font-size:0.62rem;letter-spacing:0.12em;padding:3px 10px;font-family:'Cormorant Garamond',serif;font-weight:600;}
+    .menu-card-body{padding:28px;}
+    .menu-card-name{font-size:1rem;font-weight:600;color:var(--brown);margin-bottom:10px;letter-spacing:0.03em;}
+    .menu-card-desc{font-size:0.8rem;color:var(--text-sub);line-height:1.9;margin-bottom:20px;font-weight:300;}
+    .menu-card-footer{display:flex;align-items:center;justify-content:space-between;}
+    .menu-card-price{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--gold);font-weight:600;}
+    .menu-card-sub{font-size:0.68rem;color:var(--text-sub);letter-spacing:0.08em;}
+    .features{background:var(--brown);}
+    .features-header{text-align:center;margin-bottom:72px;}
+    .features-header .section-label{color:var(--gold-light);justify-content:center;}
+    .features-header .section-label::after{display:none;}
+    .features-header .section-label::before{content:'';display:block;height:1px;width:40px;background:var(--gold);opacity:0.5;}
+    .features-header .section-title{color:var(--white);}
+    .features-header .section-desc{color:rgba(255,255,255,0.5);margin:0 auto;}
+    .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(255,255,255,0.06);}
+    .feature-item{padding:56px 40px;background:transparent;transition:background 0.3s;position:relative;}
+    .feature-item:hover{background:rgba(200,169,110,0.06);}
+    .feature-num{font-family:'Cormorant Garamond',serif;font-size:3.5rem;color:rgba(200,169,110,0.15);font-weight:600;line-height:1;margin-bottom:20px;}
+    .feature-icon{font-size:2rem;margin-bottom:16px;display:block;}
+    .feature-title{font-size:0.95rem;font-weight:600;color:var(--white);margin-bottom:14px;letter-spacing:0.05em;}
+    .feature-text{font-size:0.82rem;color:rgba(255,255,255,0.5);line-height:2;font-weight:300;}
+    .access{background:var(--cream);}
+    .access-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+    .access-map{width:100%;aspect-ratio:4/3;background:linear-gradient(145deg,#d4c8b8,#e8e0d4);border-radius:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--light-brown);font-size:3rem;gap:12px;position:relative;overflow:hidden;}
+    .access-map span{font-size:0.75rem;letter-spacing:0.1em;color:var(--text-sub);font-weight:300;}
+    .access-info{padding-top:8px;}
+    .access-table{width:100%;border-collapse:collapse;margin-top:32px;}
+    .access-table tr{border-bottom:1px solid var(--beige);}
+    .access-table th{font-size:0.72rem;letter-spacing:0.12em;color:var(--gold);padding:18px 0;text-align:left;width:90px;font-weight:600;font-family:'Cormorant Garamond',serif;}
+    .access-table td{font-size:0.88rem;color:var(--text-sub);padding:18px 0;font-weight:300;line-height:1.7;}
+    .cta{background:linear-gradient(145deg,#1e1208 0%,#3d2212 100%);text-align:center;padding:120px 24px;position:relative;overflow:hidden;}
+    .cta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 600px 400px at 50% 50%,rgba(200,169,110,0.08) 0%,transparent 70%);}
+    .cta-inner{position:relative;z-index:1;}
+    .cta .section-label{color:var(--gold);justify-content:center;}
+    .cta .section-label::after{display:none;}
+    .cta .section-label::before{content:'';display:block;height:1px;width:40px;background:var(--gold);opacity:0.5;}
+    .cta .section-title{color:var(--white);}
+    .cta .section-desc{color:rgba(255,255,255,0.55);margin:0 auto 48px;font-weight:300;}
+    .cta-buttons{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;}
+    footer{background:#1a0e06;color:rgba(255,255,255,0.3);padding:48px 24px 32px;}
+    .footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,0.06);}
+    .footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--gold);font-weight:600;display:block;letter-spacing:0.12em;margin-bottom:8px;}
+    .footer-tagline{font-size:0.72rem;letter-spacing:0.15em;color:rgba(255,255,255,0.25);}
+    .footer-nav{display:flex;gap:28px;}
+    .footer-nav a{text-decoration:none;color:rgba(255,255,255,0.3);font-size:0.72rem;letter-spacing:0.12em;transition:color 0.2s;font-family:'Cormorant Garamond',serif;}
+    .footer-nav a:hover{color:var(--gold);}
+    .footer-copy{text-align:center;font-size:0.68rem;letter-spacing:0.1em;padding-top:24px;color:rgba(255,255,255,0.2);}
+    @media(max-width:768px){
+      header{padding:18px 24px;}nav{display:none;}.hamburger{display:flex;}
+      .concept-inner,.access-inner{grid-template-columns:1fr;gap:48px;}
+      .concept-badge{bottom:-16px;right:12px;}
+      .menu-grid{grid-template-columns:1fr;}
+      .features-grid{grid-template-columns:1fr;}.feature-item{padding:40px 28px;}
+      .footer-inner{grid-template-columns:1fr;gap:24px;}.footer-nav{flex-wrap:wrap;gap:16px;}
+    }
+  </style>
+</head>
+<body>
 
-    html { scroll-behavior: smooth; }
+<header id="header">
+  <div class="logo">Café Shizuku</div>
+  <nav>
+    <a href="#concept">Concept</a>
+    <a href="#menu">Menu</a>
+    <a href="#features">Promise</a>
+    <a href="#access">Access</a>
+    <a href="#contact" class="btn" style="padding:8px 24px;font-size:0.7rem;">Reserve</a>
+  </nav>
+  <div class="hamburger" id="hamburger" aria-label="メニュー">
+    <span></span><span></span><span></span>
+  </div>
+</header>
 
-    body {
-      font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', Georgia, serif;
-      background: var(--white);
-      color: var(--text);
-      line-height: 1.8;
-      overflow-x: hidden;
-    }
+<div class="mobile-nav" id="mobileNav">
+  <a href="#concept" class="mobile-link">Concept</a>
+  <a href="#menu" class="mobile-link">Menu</a>
+  <a href="#features" class="mobile-link">Promise</a>
+  <a href="#access" class="mobile-link">Access</a>
+  <a href="#contact" class="mobile-link">Reserve</a>
+</div>
 
-    /* ===== SCROLL ANIMATIONS ===== */
-    .fade-up {
-      opacity: 0;
-      transform: translateY(40px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
-    }
-    .fade-up.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .fade-up:nth-child(2) { transition-delay: 0.15s; }
-    .fade-up:nth-child(3) { transition-delay: 0.30s; }
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Specialty Coffee · Since 2020</div>
+    <h1>静かな時間と、<br><em>こだわりの一杯</em>を。</h1>
+    <p class="hero-desc">豆の産地から丁寧に選び抜いた、<br>スペシャルティコーヒーをご提供します。<br>日常の中に、ほっとできる場所を。</p>
+    <a href="#menu" class="btn">Menu を見る</a>
+  </div>
+  <div class="scroll-indicator">Scroll</div>
+</section>
 
-    /* ===== HEADER ===== */
-    header {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 200;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 24px 56px;
-      transition: padding 0.4s, background 0.4s, box-shadow 0.4s;
-    }
+<section class="concept" id="concept">
+  <div class="container">
+    <div class="concept-inner">
+      <div class="concept-visual fade-up">
+        <div class="concept-img">☕</div>
+        <div class="concept-badge"><strong>5+</strong><span>years</span></div>
+      </div>
+      <div class="concept-text fade-up">
+        <span class="section-label">Concept</span>
+        <h2 class="section-title">一杯に、<br>丁寧さを込めて。</h2>
+        <p class="section-desc">Café Shizukuは、「日常の中に、ほっとできる場所を」とあうコンセプトのもと生まれました。忙しい毎日の中でも、ゆっくりと流れる時間を感じてほしい。そんな思いで、一杯一杯を丁寧に淹れています。</p>
+        <p style="color:var(--text-sub);font-size:0.88rem;line-height:2.1;font-weight:300;">産地にこだわっ�スペシャルティコーヒー豆を使用し、<br>バリスタが最適な抽出方法で提供。<br>季節ごとに変わるシーズナルメニューもお楽しみください。</p>
+        <div class="concept-stats">
+          <div class="stat-item"><div class="stat-num">12<span class="stat-unit">+</span></div><div class="stat-label">産地の豆を厳選</div></div>
+          <div class="stat-item"><div class="stat-num">3<span class="stat-unit">名</span></div><div class="stat-label">資格を持つバリスタ</div></div>
+          <div class="stat-item"><div class="stat-num">98<span class="stat-unit">%</span></div><div class="stat-label">顧客満足度</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    header.scrolled {
-      padding: 14px 56px;
-      background: rgba(255,255,255,0.96);
-      backdrop-filter: blur(12px);
-      box-shadow: 0 2px 24px rgba(61,46,30,0.08);
-    }
+<section class="menu" id="menu">
+  <div class="container">
+    <div class="menu-header fade-up">
+      <span class="section-label">Menu</span>
+      <h2 class="section-title">おすすめメニュー</h2>
+      <p class="section-desc">厳選した豆と、季節の素材を使ったメニューをご用意しています。</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card fade-up">
+        <div class="menu-card-img">☕<div class="menu-tag">Signature</div></div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">シングルオリジン エスプレッソ</div>
+          <div class="menu-card-desc">エチオピア産の豆を使用。フルーティな香りと、すっきりとした後味が特徴です。</div>
+          <div class="menu-card-footer"><div class="menu-card-price">¥ 580</div><div class="menu-card-sub">Hot / Iced</div></div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <div class="menu-card-img">🍃<div class="menu-tag">Popular</div></div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">抹茶ラテ</div>
+          <div class="menu-card-desc">京都産の抹茶を使った、まろやかでコクのあるラテ。ホット・アイスお選びいただけます。</div>
+          <div class="menu-card-footer"><div class="menu-card-price">¥ 650</div><div class="menu-card-sub">Hot / Iced</div></div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <div class="menu-card-img">🫐<div class="menu-tag">Seasonal</div></div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">シーズナル ドリンク</div>
+          <div class="menu-card-desc">季節の果物を使ったオリジナルドリンク。今月はブルーベリーラッシーをご提供中。</div>
+          <div class="menu-card-footer"><div class="menu-card-price">¥ 720</div><div class="menu-card-sub">Limited</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    .logo {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.6rem;
-      font-weight: 600;
-      color: var(--white);
-      letter-spacing: 0.1em;
-      transition: color 0.4s;
-    }
-    header.scrolled .logo { color: var(--brown); }
+<section class="features" id="features">
+  <div class="container">
+    <div class="features-header fade-up">
+      <span class="section-label">Our Promise</span>
+      <h2 class="section-title">Café Shizukuの<br>3つのこだわり</h2>
+      <p class="section-desc">お客様に最高の体験をご提供するために、私たちが大切にしていることです。</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-item fade-up">
+        <div class="feature-num">01</div>
+        <span class="feature-icon">🌱</span>
+        <div class="feature-title">産地直送のスペシャルティ豆</div>
+        <p class="feature-text">生産者と直接取引した高品質な豆のみを使用。鮮度を保つため、少量ずつ仕入れています。</p>
+      </div>
+      <div class="feature-item fade-up">
+        <div class="feature-num">02</div>
+        <span class="feature-icon">🎯</span>
+        <div class="feature-title">バリスタによる丁寧な抽出</div>
+        <p class="feature-text">豆の特性に合わせた最適な抽出方法を選択。一杯一杯、丁寧にお客様の前でお作りします。</p>
+      </div>
+      <div class="feature-item fade-up">
+        <div class="feature-num">03</div>
+        <span class="feature-icon">🏡</span>
+        <div class="feature-title">落ち着ける空間づくり</div>
+        <p class="feature-text">木のぬくもりを大切にした内装で、ゆっくりとお過ごしいただける空間をご用意しています。</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-    nav { display: flex; align-items: center; gap: 36px; }
+<section class="access" id="access">
+  <div class="container">
+    <div class="access-inner">
+      <div class="fade-up">
+        <div class="access-map">📍<span>Google Map</span></div>
+      </div>
+      <div class="access-info fade-up">
+        <span class="section-label">Access</span>
+        <h2 class="section-title">アクセス</h2>
+        <table class="access-table">
+          <tr><th>住所</th><td>○○県○○市丸の内1-1-1<br>シスクビル 1F</td></tr>
+          <tr><th>営業時間</th><td>10:00 〜 19:00（L.O. 18:30）</td></tr>
+          <tr><th>定休日</th><td>火曜日・水曜日</td></tr>
+          <tr><th>TEL</th><td>000-000-0000</td></tr>
+          <tr><th>アクセス</th><td>最寄り駅より徒歩5分</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
 
-    nav a {
-      text-decoration: none;
-      color: rgba(255,255,255,0.85);
-      font-size: 0.8rem;
-      letter-spacing: 0.18em;
-      transition: color 0.25s;
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 400;
-    }
-    nav a:hover { color: var(--gold); }
-    header.scrolled nav a { color: var(--text-sub); }
-    header.scrolled nav a:hover { color: var(--brown); }
+<section class="cta" id="contact">
+  <div class="cta-inner">
+    <span class="section-label">Reservation</span>
+    <h2 class="section-title fade-up">ご予約・お問い合わせ</h2>
+    <p class="section-desc fade-up">お席のご予約はお電話みたはメールて承っておりみす。<br>お気軽にお問い合わせください。</p>
+    <div class="cta-buttons fade-up">
+      <a href="tel:000-000-0000" class="btn btn-fill">📞 電話で予約</a>
+      <a href="#" class="btn">メールで問い合わせ</a>
+    </div>
+  </div>
+</section>
 
-    /* hamburger */
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      cursor: pointer;
-      padding: 4px;
-    }
-    .hamburger span {
-      display: block;
-      width: 24px;
-      height: 2px;
-      background: var(--white);
-      transition: background 0.4s, transform 0.3s, opacity 0.3s;
-      transform-origin: center;
-    }
-    header.scrolled .hamburger span { background: var(--brown); }
-    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .hamburger.open span:nth-child(2) { opacity: 0; }
-    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+<footer>
+  <div class="footer-inner">
+    <div>
+      <span class="footer-logo">Café Shizuku</span>
+      <p class="footer-tagline">Specialty Coffee · Since 2020</p>
+    </div>
+    <nav class="footer-nav">
+      <a href="#concept">Concept</a>
+      <a href="#menu">Menu</a>
+      <a href="#features">Promise</a>
+      <a href="#access">Access</a>
+    </nav>
+  </div>
+  <p class="footer-copy">© 2024 Café Shizuku. All rights reserved.</p>
+</footer>
 
-    /* mobile nav */
-    .mobile-nav {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(61,46,30,0.97);
-      z-index: 150;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 48px;
-    }
-    .mobile-nav.open { display: flex; }
-    .mobile-nav a {
-      text-decoration: none;
-      color: var(--gold);
-      font-size: 1.6rem;
-      letter-spacing: 0.2em;
-      font-family: 'Cormorant Garamond', serif;
-    }
+<script>
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
 
-    /* ===== HERO ===== */
-    .hero {
-      min-height: 100vh;
-      background: linear-gradient(160deg, #1e1208 0%, #3d2212 40%, #5a3828 70%, #7a5440 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 120px 24px 80px;
-      position: relative;
-      overflow: hidden;
-    }
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileNav.classList.toggle('open');
+  });
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileNav.classList.remove('open');
+    });
+  });
 
-    /* bokeh circles */
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 320px 200px at 15% 70%, rgba(200,169,110,0.10) 0%, transparent 70%),
-        radial-gradient(ellipse 400px 300px at 85% 20%, rgba(200,169,110,0.07) 0%, transparent 70%),
-        radial-gradient(ellipse 200px 200px at 50% 90%, rgba(200,169,110,0.08) 0%, transparent 70%);
-      animation: bokeh 8s ease-in-out infinite alternate;
-      pointer-events: none;
-    }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
 
-    @keyframes bokeh {
-      0%   { opacity: 0.6; }
-      100% { opacity: 1; }
-    }
-
-    /* grain texture */
-    .hero::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 1;
-      animation: heroFadeIn 1.4s ease both;
-    }
-
-    @keyframes heroFadeIn {
-      from { opacity: 0; transform: translateY(28px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 16px;
-      font-size: 0.7rem;
-      letter-spacing: 0.35em;
-      color: var(--gold);
-      text-transform: uppercase;
-      margin-bottom: 32px;
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 400;
-    }
-    .hero-eyebrow::before,
-    .hero-eyebrow::after {
-      content: '';
-      display: block;
-      width: 40px;
-      height: 1px;
-      background: var(--gold);
-      opacity: 0.6;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.4rem, 5.5vw, 4.4rem);
-      color: var(--white);
-      font-weight: 300;
-      letter-spacing: 0.06em;
-      line-height: 1.4;
-      margin-bottom: 28px;
-    }
-
-    .hero h1 em {
-      font-style: normal;
-      color: var(--gold);
-      font-weight: 600;
-    }
-
-    .hero-desc {
-      font-size: 0.92rem;
-      color: rgba(255,255,255,0.65);
-      max-width: 400px;
-      margin: 0 auto 52px;
-      letter-spacing: 0.06em;
-      line-height: 2;
-      font-weight: 300;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 16px 52px;
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      text-decoration: none;
-      font-size: 0.8rem;
-      letter-spacing: 0.22em;
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 600;
-      transition: background 0.3s, color 0.3s, transform 0.2s;
-    }
-    .btn:hover {
-      background: var(--gold);
-      color: var(--brown);
-      transform: translateY(-2px);
-    }
-
-    .btn-fill {
-      background: var(--gold);
-      color: var(--brown);
-    }
-    .btn-fill:hover {
-      background: var(--gold-light);
-      color: var(--brown);
-    }
-
-    /* scroll indicator */
-    .scroll-indicator {
-      position: absolute;
-      bottom: 40px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      color: rgba(255,255,255,0.4);
-      font-size: 0.65rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      animation: scrollBounce 2s ease-in-out infinite;
-    }
-    .scroll-indicator::after {
-      content: '';
-      display: block;
-      width: 1px;
-      height: 48px;
-      background: linear-gradient(to bottom, rgba(200,169,110,0.6), transparent);
-    }
-    @keyframes scrollBounce {
-      0%, 100% { transform: translateX(-50%) translateY(0); }
-      50%       { transform: translateX(-50%) translateY(6px); }
-    }
-
-    /* ===== SECTION BASE ===== */
-    section { padding: 110px 24px; }
-
-    .section-label {
-      font-size: 0.68rem;
-      letter-spacing: 0.35em;
-      text-transform: uppercase;
-      color: var(--gold);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-      font-family: 'Cormorant Garamond', serif;
-    }
-    .section-label::after {
-      content: '';
-      display: block;
-      height: 1px;
-      width: 40px;
-      background: var(--gold);
-      opacity: 0.5;
-    }
-
-    .section-title {
-      font-size: clamp(1.7rem, 3vw, 2.6rem);
-      color: var(--brown);
-      font-weight: 700;
-      margin-bottom: 20px;
-      letter-spacing: 0.04em;
-      line-height: 1.4;
-    }
-
-    .section-desc {
-      color: var(--text-sub);
-      font-size: 0.92rem;
-      max-width: 480px;
-      margin-bottom: 64px;
-      line-height: 2;
-      font-weight: 300;
-    }
-
-    .container { max-width: 1100px; margin: 0 auto; }
-
-    /* ===== CONCEPT ===== */
-    .concept { background: var(--cream); }
-
-    .concept-inner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 100px;
-      align-items: center;
-    }
-
-    .concept-visual {
-      position: relative;
-    }
-
-    .concept-img {
-      width: 100%;
-      aspect-ratio: 3/4;
-      background: linear-gradient(145deg, #5a3828, #2d1a0e);
-      border-radius: 2px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 6rem;
-      overflow: hidden;
-    }
-
-    .concept-badge {
-      position: absolute;
-      bottom: -20px;
-      right: -20px;
-      width: 100px;
-      height: 100px;
-      background: var(--gold);
-      border-radius: 50%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: var(--brown);
-      font-family: 'Cormorant Garamond', serif;
-      line-height: 1.2;
-    }
-    .concept-badge strong { font-size: 1.4rem; font-weight: 700; }
-    .concept-badge span   { font-size: 0.58rem; letter-spacing: 0.1em; }
-
-    .concept-text .section-desc { margin-bottom: 32px; }
-
-    .concept-stats {
-      display: flex;
-      gap: 40px;
-      margin-top: 40px;
-      padding-top: 32px;
-      border-top: 1px solid var(--beige);
-    }
-
-    .stat-item { text-align: left; }
-
-    .stat-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.2rem;
-      font-weight: 600;
-      color: var(--brown);
-      line-height: 1;
-    }
-    .stat-unit { font-size: 0.85rem; color: var(--gold); }
-    .stat-label { font-size: 0.72rem; color: var(--text-sub); letter-spacing: 0.08em; margin-top: 4px; }
-
-    /* ===== MENU ===== */
-    .menu { background: var(--white); }
-    .menu-header { text-align: center; }
-    .menu-header .section-label { justify-content: center; }
-    .menu-header .section-label::after { display: none; }
-    .menu-header .section-label::before {
-      content: '';
-      display: block;
-      height: 1px;
-      width: 40px;
-      background: var(--gold);
-      opacity: 0.5;
-    }
-    .menu-header .section-desc { margin: 0 auto 64px; }
-
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-    }
-
-    .menu-card {
-      background: var(--cream);
-      border-radius: 2px;
-      overflow: hidden;
-      transition: transform 0.35s ease, box-shadow 0.35s ease;
-      position: relative;
-    }
-    .menu-card::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 3px;
-      background: var(--gold);
-      transform: scaleX(0);
-      transition: transform 0.35s ease;
-      transform-origin: left;
-    }
-    .menu-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 20px 48px rgba(61,46,30,0.12);
-    }
-    .menu-card:hover::after { transform: scaleX(1); }
-
-    .menu-card-img {
-      width: 100%;
-      aspect-ratio: 4/3;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3.8rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .menu-card:nth-child(1) .menu-card-img { background: linear-gradient(145deg, #2a1508, #5a3220); }
-    .menu-card:nth-child(2) .menu-card-img { background: linear-gradient(145deg, #0e1e0e, #1e4020); }
-    .menu-card:nth-child(3) .menu-card-img { background: linear-gradient(145deg, #1a1428, #3a2858); }
-
-    .menu-tag {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: var(--gold);
-      color: var(--brown);
-      font-size: 0.62rem;
-      letter-spacing: 0.12em;
-      padding: 3px 10px;
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 600;
-    }
-
-    .menu-card-body { padding: 28px; }
-
-    .menu-card-name {
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--brown);
-      margin-bottom: 10px;
-      letter-spacing: 0.03em;
-    }
-
-    .menu-card-desc {
-      font-size: 0.8rem;
-      color: var(--text-sub);
-      line-height: 1.9;
-      margin-bottom: 20px;
-      font-weight: 300;
-    }
-
-    .menu-card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .menu-card-price {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.3rem;
-      color: var(--gold);
-      font-weight: 600;
-    }
-
-    .menu-card-sub {
-      font-size: 0.68rem;
-      color: var(--text-sub);
-      letter-spacing: 0.08em;
-    }
-
-    /* ===== FEATURES ===== */
-    .features { background: var(--brown); }
-    .features-header { text-align: center; margin-bottom: 72px; }
-    .features-header .section-label { color: var(--gold-light); justify-content: center; }
-    .features-header .section-label::after { display: none; }
-    .features-header .section-label::before {
-      content: '';
-      display: block;
-      height: 1px;
-      width: 40px;
-      background: var(--gold);
-      opacity: 0.5;
-    }
-    .features-header .section-title { color: var(--white); }
-    .features-header .section-desc { color: rgba(255,255,255,0.5); margin: 0 auto; }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2px;
-      background: rgba(255,255,255,0.06);
-    }
-
-    .feature-item {
-      padding: 56px 40px;
-      background: transparent;
-      transition: background 0.3s;
-      position: relative;
-    }
-    .feature-item:hover { background: rgba(200,169,110,0.06); }
-
-    .feature-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 3.5rem;
-      color: rgba(200,169,110,0.15);
-      font-weight: 600;
-      line-height: 1;
-      margin-bottom: 20px;
-    }
-
-    .feature-icon {
-      font-size: 2rem;
-      margin-bottom: 16px;
-      display: block;
-    }
-
-    .feature-title {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--white);
-      margin-bottom: 14px;
-      letter-spacing: 0.05em;
-    }
-
-    .feature-text {
-      font-size: 0.82rem;
-      color: rgba(255,255,255,0.5);
-      line-height: 2;
-      font-weight: 300;
-    }
-
-    /* ===== ACCESS ===== */
-    .access { background: var(--cream); }
-
-    .access-inner {
-      display: grid;
-      grid-template-columns: 1fr
+</body>
+</html>
